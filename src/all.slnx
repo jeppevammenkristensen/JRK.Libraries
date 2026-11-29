@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="JRK.Library.Monads/JRK.Library.Monads.csproj" />
+  <Project Path="Playground/Playground.csproj" />
+</Solution>
