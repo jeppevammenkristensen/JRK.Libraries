@@ -123,5 +123,26 @@ public static class ResultExtensions
             var result = await source;
             return await result.Match(ok, error);
         }
+
+        /// <summary>
+        /// Awaits the source result and returns its success value or computes a fallback from its error.
+        /// </summary>
+        /// <param name="elseMapper">The synchronous function invoked only when the result contains an error.</param>
+        /// <returns>A task yielding the success value or the fallback.</returns>
+        public async Task<TOk> GetOrElseAsync(Func<TError, TOk> elseMapper)
+        {
+            return (await source).GetOrElse(elseMapper);
+        }
+
+        /// <summary>
+        /// Awaits the source result and returns its success value or awaits a fallback computed from its error.
+        /// </summary>
+        /// <param name="elseMapper">The asynchronous function invoked only when the result contains an error.</param>
+        /// <returns>A task yielding the success value or the fallback.</returns>
+        public async Task<TOk> GetOrElseAsync(Func<TError, Task<TOk>> elseMapper)
+        {
+            var result = await source;
+            return await result.Match(Task.FromResult, elseMapper);
+        }
     }
 }

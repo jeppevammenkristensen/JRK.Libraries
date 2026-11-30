@@ -62,4 +62,58 @@ public sealed class ResultExtensionsTests
 
         Assert.Equal("bind failed", value);
     }
+
+    /// <summary>
+    /// Verifies that a successful result bypasses a synchronous fallback.
+    /// </summary>
+    [Fact]
+    public async Task GetOrElseAsyncReturnsSuccessWithoutCallingSynchronousFallback()
+    {
+        Func<string, int> unexpectedFallback = _ => throw new InvalidOperationException("Unexpected fallback.");
+
+        var value = await Task.FromResult<Result<int, string>>(42).GetOrElseAsync(unexpectedFallback);
+
+        Assert.Equal(42, value);
+    }
+
+    /// <summary>
+    /// Verifies that a synchronous fallback receives the error and supplies the returned value.
+    /// </summary>
+    [Fact]
+    public async Task GetOrElseAsyncComputesSynchronousFallbackFromError()
+    {
+        var value = await Task.FromResult<Result<int, string>>("failure")
+            .GetOrElseAsync(error => error.Length);
+
+        Assert.Equal(7, value);
+    }
+
+    /// <summary>
+    /// Verifies that a successful result bypasses an asynchronous fallback.
+    /// </summary>
+    [Fact]
+    public async Task GetOrElseAsyncReturnsSuccessWithoutCallingAsynchronousFallback()
+    {
+        Func<string, Task<int>> unexpectedFallback = _ => throw new InvalidOperationException("Unexpected fallback.");
+
+        var value = await Task.FromResult<Result<int, string>>(42).GetOrElseAsync(unexpectedFallback);
+
+        Assert.Equal(42, value);
+    }
+
+    /// <summary>
+    /// Verifies that an asynchronous fallback receives the error and its result is awaited.
+    /// </summary>
+    [Fact]
+    public async Task GetOrElseAsyncAwaitsAsynchronousFallbackFromError()
+    {
+        var value = await Task.FromResult<Result<int, string>>("failure")
+            .GetOrElseAsync(async error =>
+            {
+                await Task.Yield();
+                return error.Length;
+            });
+
+        Assert.Equal(7, value);
+    }
 }

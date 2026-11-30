@@ -149,4 +149,30 @@ public sealed class ResultTests
 
         Assert.Equal("error: failure", matched);
     }
+
+    /// <summary>
+    /// Verifies that a success value is returned without invoking the fallback.
+    /// </summary>
+    [Fact]
+    public void GetOrElseReturnsSuccessWithoutCallingFallback()
+    {
+        Result<int, string> result = 42;
+
+        var value = result.GetOrElse(_ => throw new InvalidOperationException("Unexpected fallback."));
+
+        Assert.Equal(42, value);
+    }
+
+    /// <summary>
+    /// Verifies that the fallback receives the error and supplies the returned value.
+    /// </summary>
+    [Fact]
+    public void GetOrElseComputesFallbackFromError()
+    {
+        Result<int, string> result = "failure";
+
+        var value = result.GetOrElse(error => error.Length);
+
+        Assert.Equal(7, value);
+    }
 }
