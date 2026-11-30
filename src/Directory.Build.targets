@@ -1,0 +1,12 @@
+﻿<Project>
+  <Choose>
+    <When Condition="'$(IsPackable)' == 'true' and '$(PackageIcon)' == ''">
+      <PropertyGroup>
+        <PackageIcon>jrk-package-icon.png</PackageIcon>
+      </PropertyGroup>
+      <ItemGroup>
+        <None Include="$(MSBuildThisFileDirectory)assets/jrk-package-icon.png" Pack="true" PackagePath="/" />
+      </ItemGroup>
+    </When>
+  </Choose>
+</Project>

@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">JRK package icon</title>
+  <defs>
+    <linearGradient id="tile" x2="100%" y2="100%">
+      <stop stop-color="#176e87"/>
+      <stop offset="1" stop-color="#112647"/>
+    </linearGradient>
+    <path id="letter" d="M51 24H91V38H81V76C81 97 70 107 53 107C41 107 31 101 26 91L38 82C42 89 46 92 52 92C60 92 64 87 64 76V38H51Z"/>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="24" fill="url(#tile)"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="23.5" fill="none" stroke="#fff" stroke-opacity=".2"/>
+  <use href="#letter" x="4" y="5" fill="#09152d" opacity=".64" filter="url(#shadow)"/>
+  <use href="#letter" fill="#f8fbff"/>
+</svg>

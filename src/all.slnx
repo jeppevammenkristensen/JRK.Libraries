@@ -1,5 +1,8 @@
 <Solution>
   <Project Path="JRK.Library.Monads/JRK.Library.Monads.csproj" />
+  <Project Path="JRK.Library.Monads.Analyzers/JRK.Library.Monads.Analyzers.Sample/JRK.Library.Monads.Analyzers.Sample.csproj" />
+  <Project Path="JRK.Library.Monads.Analyzers/JRK.Library.Monads.Analyzers.Tests/JRK.Library.Monads.Analyzers.Tests.csproj" />
+  <Project Path="JRK.Library.Monads.Analyzers/JRK.Library.Monads.Analyzers/JRK.Library.Monads.Analyzers.csproj" />
   <Project Path="JRK.Library.Monads.Tests/JRK.Library.Monads.Tests.csproj" />
   <Project Path="Playground/Playground.csproj" />
 </Solution>
