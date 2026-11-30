@@ -1,0 +1,65 @@
+﻿using Xunit;
+
+namespace JRK.Library.Monads.Tests;
+
+/// <summary>
+/// Verifies how asynchronous result operations handle success and error values.
+/// </summary>
+public sealed class ResultExtensionsTests
+{
+    /// <summary>
+    /// Verifies that synchronous and asynchronous success callbacks can be chained without invoking error callbacks.
+    /// </summary>
+    [Fact]
+    public async Task SuccessFlowsThroughBothCallbackKinds()
+    {
+        Func<string, int> unexpectedError = _ => throw new InvalidOperationException("Unexpected synchronous error callback.");
+        Func<int, Result<long, string>> increment = ok => (long)ok + 1;
+
+        var value = await Task.FromResult<Result<int, string>>(2)
+            .MapAsync(ok => ok + 1)
+            .MapAsync(ok => Task.FromResult(ok * 2))
+            .BindAsync(increment)
+            .BindAsync(ok => Task.FromResult<Result<long, string>>(ok * 2))
+            .MapErrorAsync(unexpectedError)
+            .MapErrorAsync(_ => Task.FromException<int>(new InvalidOperationException("Unexpected asynchronous error callback.")))
+            .MatchAsync(ok => Task.FromResult(ok),
+                _ => Task.FromException<long>(new InvalidOperationException("Unexpected error result.")));
+
+        Assert.Equal(14L, value);
+    }
+
+    /// <summary>
+    /// Verifies that error values bypass success callbacks and can be transformed by both callback kinds.
+    /// </summary>
+    [Fact]
+    public async Task ErrorSkipsSuccessCallbacksAndCanBeMapped()
+    {
+        Func<int, int> unexpectedMap = _ => throw new InvalidOperationException("Unexpected synchronous success callback.");
+        Func<int, Result<int, string>> unexpectedBind = _ => throw new InvalidOperationException("Unexpected synchronous bind callback.");
+
+        var value = await Task.FromResult<Result<int, string>>("failure")
+            .MapAsync(unexpectedMap)
+            .MapAsync(_ => Task.FromException<int>(new InvalidOperationException("Unexpected asynchronous success callback.")))
+            .BindAsync(unexpectedBind)
+            .BindAsync(_ => Task.FromException<Result<int, string>>(new InvalidOperationException("Unexpected asynchronous bind callback.")))
+            .MapErrorAsync(error => $"original {error}")
+            .MapErrorAsync(error => Task.FromResult($"{error}!"))
+            .MatchAsync(_ => throw new InvalidOperationException("Unexpected success result."), error => error);
+
+        Assert.Equal("original failure!", value);
+    }
+
+    /// <summary>
+    /// Verifies that an error produced by an asynchronous bind reaches the error handler unchanged.
+    /// </summary>
+    [Fact]
+    public async Task AsyncBindCanReturnAnError()
+    {
+        var value = await Task.FromResult<Result<int, string>>(2)
+            .BindAsync(_ => Task.FromResult<Result<int, string>>("bind failed"))
+            .MatchAsync(ok => Task.FromResult(ok.ToString()), error => Task.FromResult(error));
+
+        Assert.Equal("bind failed", value);
+    }
+}

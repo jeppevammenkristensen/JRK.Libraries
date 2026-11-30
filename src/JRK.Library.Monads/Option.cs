@@ -1,7 +1,7 @@
 ﻿namespace JRK.Library.Monads;
 
 /// <summary>
-/// Provides factory members for options with or without a value.
+/// Wraps values in an option and exposes the shared marker used to create an empty option.
 /// </summary>
 public static class Option
 {

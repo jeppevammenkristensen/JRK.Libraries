@@ -1,30 +1,29 @@
 ﻿using JRK.Library.Monads;
 
-var match = await Test.Calculate()
-    .BindAsync(x => Task.FromResult(x > 100 ? Option.Some(x) : Option.None))
-    .MapAsync(x => x * 100)
-    .MatchAsync(t =>
-    {
-        try
-        {
-            return Task.FromResult(t);
-        }
-        catch (Exception exception)
-        {
-            return Task.FromException<int>(exception);
-        }
-    }, () => Task.FromResult(-1));
+var match = await Test.Calculate();
 
-Console.WriteLine(match);
+var res = match
+    .Bind<int>(x => x == 42 ? 42 : $"Sad panda {x}")
+    .Match(x => $"I found {x}", x => x);
+
+Console.WriteLine(res);
+        
 
 
 
 
+/// <summary>
+/// Supplies an asynchronous success result for the playground's result chaining and matching example.
+/// </summary>
 public static class Test
 {
-    public static async Task<Option<int>> Calculate()
+    /// <summary>
+    /// Simulates asynchronous work by waiting briefly before returning a fixed success value.
+    /// </summary>
+    /// <returns>A task that completes with a result containing the integer 45.</returns>
+    public static async Task<Result<int, string>> Calculate()
     {
         await Task.Delay(100);
-        return Option.Some(101);
+        return 45;
     }
 }

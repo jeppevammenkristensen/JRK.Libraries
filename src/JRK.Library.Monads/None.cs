@@ -1,7 +1,9 @@
-﻿namespace JRK.Library.Monads;
+﻿using System.Runtime.InteropServices.ObjectiveC;
+
+namespace JRK.Library.Monads;
 
 /// <summary>
-/// Represents the case of an option that contains no value.
+/// Identifies the absence of a value in an option. Use <see cref="Option.None"/> to obtain the shared marker.
 /// </summary>
 public class None
 {
