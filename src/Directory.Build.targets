@@ -1,4 +1,11 @@
 ﻿<Project>
+  <PropertyGroup Condition="$(IsPackable) == true">
+    <Authors>Jeppe Roi Kristensen</Authors>
+    <PackageProjectUrl>https://github.com/jeppevammenkristensen/JRK.Libraries</PackageProjectUrl>
+    <RepositoryUrl>$(PackageProjectUrl)</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
   <Choose>
     <When Condition="'$(IsPackable)' == 'true' and '$(PackageIcon)' == ''">
       <PropertyGroup>

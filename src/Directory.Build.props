@@ -3,6 +3,6 @@
     <WarningsAsErrors>$(WarningsAsErrors);CS8509</WarningsAsErrors>
     <IsPackable>false</IsPackable>
     <VersionPrefix>0.0.1</VersionPrefix>   
-    <VersionSuffix Condition="'$(Configuration)' == 'Debug'">dev</VersionSuffix>
+    <VersionSuffix Condition="'$(Configuration)' == 'Debug'">dev-01</VersionSuffix>
   </PropertyGroup>
 </Project>

@@ -7,7 +7,13 @@
 also checks generic calls such as `Option.Some(value)` when the call
 returns `Option<object>`.
 
-The monads project and the sample project both load this analyzer.
-To enable it in another project, reference the analyzer project with
-`OutputItemType="Analyzer"` and `ReferenceOutputAssembly="false"`, as
-shown in the [sample project](../JRK.Library.Monads.Analyzers.Sample/JRK.Library.Monads.Analyzers.Sample.csproj).
+Install the analyzer separately in each project where you want the rule enabled:
+
+```sh
+dotnet add package JRK.Library.Monads.Analyzers
+```
+
+Installing `JRK.Library.Monads` alone does not enable the analyzer.
+
+The monads project and the sample project load the analyzer via a project
+reference when building from source.

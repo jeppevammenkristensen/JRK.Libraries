@@ -100,6 +100,11 @@ public union Result<TOK, TError>(TOK, TError)
         };
     }
 
+    /// <summary>
+    /// Returns the current result if it is successful; otherwise, computes a fallback result from the error.
+    /// </summary>
+    /// <param name="errorMapper">The function that receives the error value and returns a fallback result.</param>
+    /// <returns>The original success result or the result returned by <paramref name="errorMapper"/>.</returns>
     public Result<TOK, TError> OrElse(Func<TError, Result<TOK, TError>> errorMapper)
     {
         return this switch

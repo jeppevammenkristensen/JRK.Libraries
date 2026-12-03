@@ -3,14 +3,10 @@
 var match = await Test.Calculate();
 
 var res = match
-    .Bind<int>(x => x == 42 ? 42 : $"Sad panda {x}")
-    .Match(x => $"I found {x}", x => x);
+    .Bind<int>(x => x == 45 ? x * 5 : $"Sad panda {x}")
+    .OrElse(_ => -1);
 
 Console.WriteLine(res);
-        
-
-
-
 
 /// <summary>
 /// Supplies an asynchronous success result for the playground's result chaining and matching example.

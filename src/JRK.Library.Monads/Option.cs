@@ -16,6 +16,8 @@ public static class Option
     /// Gets the shared marker for an option with no value.
     /// </summary>
     public static None None => None.Instance;
+    
+    public static Option<T> ToSome<T>(this T value) => Some(value);
 }
 
 /// <summary>
