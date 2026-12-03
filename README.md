@@ -1,5 +1,7 @@
 # JRK.Library
 
+[![JRK.Library.Monads](https://img.shields.io/nuget/v/JRK.Library.Monads.svg?style=flat-square&label=JRK.Library.Monads)](https://www.nuget.org/packages/JRK.Library.Monads/)
+
 `JRK.Library.Monads` provides two types for making absence and failure explicit in .NET:
 
 - `Option<T>` holds a value or represents its absence.
