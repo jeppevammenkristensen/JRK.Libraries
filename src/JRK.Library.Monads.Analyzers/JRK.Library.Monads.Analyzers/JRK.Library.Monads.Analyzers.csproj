@@ -2,7 +2,6 @@
 
     <PropertyGroup>
         <TargetFramework>netstandard2.0</TargetFramework>
-        <IsPackable>true</IsPackable>
         <Title>JRK Library Monads Analyzers</Title>
         <Description>Roslyn analyzer for JRK.Library.Monads that disallows System.Object as a type argument to Option or Result.</Description>
         <PackageTags>roslyn;analyzer;monads;option;result</PackageTags>

@@ -34,15 +34,9 @@ string message = ParseNumber("42").Match(
     error => error);
 ```
 
-## Optional analyzer
+## Included analyzer
 
-Install `JRK.Library.Monads.Analyzers` in each project where you want to enable `JRK0001`. The rule reports a build error when `System.Object` is used as a type argument to `Option<T>` or `Result<TOk, TError>`, including when the type argument is inferred.
-
-```sh
-dotnet add package JRK.Library.Monads.Analyzers
-```
-
-Installing the Monads package alone does not enable the analyzer.
+The `JRK.Library.Monads` NuGet package automatically enables `JRK0001` in C# projects that reference it. The rule reports a build error when `System.Object` is used as a type argument to `Option<T>` or `Result<TOk, TError>`, including when the type argument is inferred. No separate analyzer package is required.
 
 ## Build from source
 
