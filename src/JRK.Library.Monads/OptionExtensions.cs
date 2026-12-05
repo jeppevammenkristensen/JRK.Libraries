@@ -1,4 +1,5 @@
-﻿namespace JRK.Library.Monads;
+﻿// ReSharper disable InconsistentNaming
+namespace JRK.Library.Monads;
 
 /// <summary>
 /// Provides operations for transforming, chaining, and matching options returned by tasks.

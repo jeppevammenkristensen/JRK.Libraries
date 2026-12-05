@@ -3,6 +3,19 @@
 
 namespace JRK.Library.Monads;
 
+public static class Result
+{
+    public static Result<TOk, TError> ResultFrom<TOk, TError>(this TOk source)
+    {
+        return source;
+    }
+
+    public static Result<TOk, TError> ResultFromError<TOk, TError>(this TError error)
+    {
+        return error;
+    }
+}
+
 /// <summary>
 /// Represents the outcome of an operation as either a success value or an error value.
 /// </summary>

@@ -1,12 +1,10 @@
 ﻿using JRK.Library.Monads;
 
-var match = await Test.Calculate();
 
-var res = match
-    .Bind<int>(x => x == 45 ? x * 5 : $"Sad panda {x}")
-    .OrElse(_ => -1);
+var r2 = "A3E436D2-C687-4C87-B949-9D08C7F5EFF".ConvertTo(x => Guid.Parse(x))
+    .Match(x => x.ToString(), x => $"Failed to parse it {x.Message}");
 
-Console.WriteLine(res);
+Console.WriteLine(r2);
 
 /// <summary>
 /// Supplies an asynchronous success result for the playground's result chaining and matching example.

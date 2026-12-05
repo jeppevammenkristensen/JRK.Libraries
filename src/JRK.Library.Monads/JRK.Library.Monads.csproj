@@ -7,6 +7,10 @@
     <Description>Option and Result types for .NET with synchronous and asynchronous helpers for composing optional values and typed errors.</Description>
     <PackageTags>monads;option;result;functional-programming;dotnet</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>
+      Added ConvertTo and ConvertToAsync for conversions that capture exceptions as Result errors.
+      Added ConvertToOption for option-returning conversions and Parse&lt;TResult&gt; for parsing strings into options.
+    </PackageReleaseNotes>
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackProjectAnalyzers</TargetsForTfmSpecificContentInPackage>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>

@@ -36,6 +36,24 @@ string message = ParseNumber("42").Match(
     error => error);
 ```
 
+## Parsing and conversion
+
+Use `Parse<TResult>()` to parse a string into an `Option<TResult>`. It supports types that implement `IParsable<TResult>`, returns `None` when parsing fails, and accepts an optional format provider.
+
+`ConvertTo` and `ConvertToAsync` wrap a converted value in a `Result<TResult, Exception>` or pass through a result returned by the mapper. Both capture mapper exceptions as errors. Use `ConvertToOption` when the mapper already returns an option and exceptions should propagate.
+
+```csharp
+using JRK.Library.Monads;
+
+Option<int> parsed = "42".Parse<int>();
+Option<int> missing = "not a number".Parse<int>();
+
+Result<int, Exception> converted = "42".ConvertTo(text => int.Parse(text));
+Result<int, Exception> failed = "not a number".ConvertTo(text => int.Parse(text));
+
+Option<int> length = "Ada".ConvertToOption(text => Option.Some(text.Length));
+```
+
 ## Included analyzer
 
 The `JRK.Library.Monads` NuGet package automatically enables `JRK0001` in C# projects that reference it. The rule reports a build error when `System.Object` is used as a type argument to `Option<T>` or `Result<TOk, TError>`, including when the type argument is inferred. No separate analyzer package is required.
