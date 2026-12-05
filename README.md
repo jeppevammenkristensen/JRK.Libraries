@@ -40,6 +40,8 @@ string message = ParseNumber("42").Match(
 
 Use `Parse<TResult>()` to parse a string into an `Option<TResult>`. It supports types that implement `IParsable<TResult>`, returns `None` when parsing fails, and accepts an optional format provider.
 
+Use `ParseToResult<TResult>()` when you need to know why parsing failed. It supports the same types and optional format provider, but returns a `Result<TResult, Exception>` containing either the parsed value or the parsing exception. Call `ToOption()` on a result when you only need the success value: it returns `Some` for success and `None` for an error, discarding the error.
+
 `ConvertTo` and `ConvertToAsync` wrap a converted value in a `Result<TResult, Exception>` or pass through a result returned by the mapper. Both capture mapper exceptions as errors. Use `ConvertToOption` when the mapper already returns an option and exceptions should propagate.
 
 ```csharp
@@ -47,6 +49,9 @@ using JRK.Library.Monads;
 
 Option<int> parsed = "42".Parse<int>();
 Option<int> missing = "not a number".Parse<int>();
+
+Result<int, Exception> parseFailure = "not a number".ParseToResult<int>(); // Error: FormatException
+Option<int> ignoredError = parseFailure.ToOption(); // None
 
 Result<int, Exception> converted = "42".ConvertTo(text => int.Parse(text));
 Result<int, Exception> failed = "not a number".ConvertTo(text => int.Parse(text));

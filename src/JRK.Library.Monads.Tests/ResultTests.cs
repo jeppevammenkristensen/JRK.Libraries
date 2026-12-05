@@ -175,4 +175,33 @@ public sealed class ResultTests
 
         Assert.Equal(7, value);
     }
+
+    /// <summary>
+    /// Verifies that conversion to an option preserves a success, even when it is the default value.
+    /// </summary>
+    /// <param name="value">The value stored in the successful result.</param>
+    [Theory]
+    [InlineData(42)]
+    [InlineData(0)]
+    public void ToOptionPreservesSuccess(int value)
+    {
+        Result<int, string> result = value;
+
+        var option = result.ToOption();
+
+        Assert.Equal<int?>(value, option.Match<int?>(actual => actual, () => null));
+    }
+
+    /// <summary>
+    /// Verifies that conversion to an option discards an error and returns None.
+    /// </summary>
+    [Fact]
+    public void ToOptionDiscardsError()
+    {
+        Result<int, string> result = "failure";
+
+        var option = result.ToOption();
+
+        Assert.Null(option.Match<int?>(value => value, () => null));
+    }
 }

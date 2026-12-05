@@ -1,10 +1,14 @@
 ﻿using JRK.Library.Monads;
+using Playground;
 
 
-var r2 = "A3E436D2-C687-4C87-B949-9D08C7F5EFF".ConvertTo(x => Guid.Parse(x))
-    .Match(x => x.ToString(), x => $"Failed to parse it {x.Message}");
+var r2 = "1234abcde"
+    .NullOrWhitespaceOption()
+    .Bind(x => x.SubstringOption(0,4))
+    .Match(y => y.ParseToResult<int>().MapError(e => e.Message), () => "No string");
+    
 
-Console.WriteLine(r2);
+Console.WriteLine(r2.Match(y => y.ToString(), s => s));
 
 /// <summary>
 /// Supplies an asynchronous success result for the playground's result chaining and matching example.

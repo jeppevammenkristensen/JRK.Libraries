@@ -178,4 +178,44 @@ public sealed class ParseConvertExtensionsTests
 
         Assert.Equal(1.5m, result.Match<decimal>(value => value, () => throw new InvalidOperationException("Expected Some.")));
     }
+
+    /// <summary>
+    /// Verifies that successful parsing preserves the parsed value.
+    /// </summary>
+    [Fact]
+    public void ParseToResultReturnsParsedValue()
+    {
+        var result = "42".ParseToResult<int>();
+
+        Assert.Equal(42, result.Match<int>(value => value, error => throw error));
+    }
+
+    /// <summary>
+    /// Verifies that invalid and out-of-range integers retain different parsing errors.
+    /// </summary>
+    /// <param name="source">The integer text that fails to parse.</param>
+    /// <param name="expectedErrorType">The concrete exception type expected in the error case.</param>
+    [Theory]
+    [InlineData("invalid", typeof(FormatException))]
+    [InlineData("2147483648", typeof(OverflowException))]
+    public void ParseToResultCapturesParsingException(string source, Type expectedErrorType)
+    {
+        var result = source.ParseToResult<int>(CultureInfo.InvariantCulture);
+
+        var error = result.Match<Exception>(_ => throw new InvalidOperationException("Expected a parsing error."), exception => exception);
+        Assert.IsType(expectedErrorType, error);
+    }
+
+    /// <summary>
+    /// Verifies that result-based parsing honors a supplied decimal separator.
+    /// </summary>
+    [Fact]
+    public void ParseToResultUsesFormatProvider()
+    {
+        var provider = new NumberFormatInfo { NumberDecimalSeparator = ",", NumberGroupSeparator = "." };
+
+        var result = "1,5".ParseToResult<decimal>(provider);
+
+        Assert.Equal(1.5m, result.Match<decimal>(value => value, error => throw error));
+    }
 }

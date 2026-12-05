@@ -58,7 +58,7 @@ public static class ParseConvertExtensions
     public static Result<TResult, Exception> ConvertTo<TSource, TResult>(this TSource source, Func<TSource, TResult> mapper)
     {
         try
-        {
+        {   
             return mapper(source);
         }
         catch (Exception ex)
@@ -110,6 +110,19 @@ public static class ParseConvertExtensions
     public static Option<TResult> Parse<TResult>(this string source, IFormatProvider? provider = null) where TResult : IParsable<TResult>
     {
         return TResult.TryParse(source, provider, out var result) ? Option.Some(result) : Option.None;
+    }
+    
+    /// <summary>
+    /// Parses the <see cref="source"/> to a the <see cref="TResult"/> type
+    /// </summary>
+    /// <param name="source">The source value</param>
+    /// <param name="provider">An optional provider</param>
+    /// <typeparam name="TResult">A type that implements the static <see cref="IParsable{TSelf}"/></typeparam> interface
+    /// <returns>An <see cref="Option{TResult}"/></returns>
+    public static Result<TResult,Exception> ParseToResult<TResult>(this string source, IFormatProvider? provider = null) where TResult : IParsable<TResult>
+    {
+        return source.ConvertTo(x => TResult.Parse(source, provider));
+        
     }
     
     

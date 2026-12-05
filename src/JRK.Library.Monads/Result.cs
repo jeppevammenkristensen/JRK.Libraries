@@ -127,4 +127,9 @@ public union Result<TOK, TError>(TOK, TError)
             _ => throw new UnreachableException()
         };
     }
+
+    public Option<TOK> ToOption()
+    {
+        return Match(x => x.ToSome(), _ =>  Option.None);
+    }
 }

@@ -10,6 +10,8 @@
     <PackageReleaseNotes>
       Added ConvertTo and ConvertToAsync for conversions that capture exceptions as Result errors.
       Added ConvertToOption for option-returning conversions and Parse&lt;TResult&gt; for parsing strings into options.
+      Added ParseToResult&lt;TResult&gt; for parsing strings while retaining parsing exceptions as Result errors.
+      Added Result.ToOption() to preserve a success as Some or discard an error as None.
     </PackageReleaseNotes>
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackProjectAnalyzers</TargetsForTfmSpecificContentInPackage>
     <ImplicitUsings>enable</ImplicitUsings>
