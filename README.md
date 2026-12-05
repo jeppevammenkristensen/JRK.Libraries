@@ -59,6 +59,35 @@ Result<int, Exception> failed = "not a number".ConvertTo(text => int.Parse(text)
 Option<int> length = "Ada".ConvertToOption(text => Option.Some(text.Length));
 ```
 
+## String extensions (Playground)
+
+These helpers are defined in [`src/Playground/StringExtensions.cs`](src/Playground/StringExtensions.cs), not in the `JRK.Library.Monads` NuGet package. The examples below use them from the `Playground` project.
+
+- `NullOrWhitespaceOption()` returns `None` for `null`, empty, or whitespace-only strings.
+- `StringOrEmptyOption()` returns `None` for `null` or empty strings, but keeps whitespace-only strings.
+- `SubstringOption(startIndex, length)` returns `None` for a `null` string or an invalid range. Omit `length` to take the rest of the string.
+
+```csharp
+using JRK.Library.Monads;
+using Playground;
+
+string? missing = null;
+Option<string> absent = missing.NullOrWhitespaceOption(); // None
+Option<string> blank = "   ".NullOrWhitespaceOption(); // None
+Option<string> whitespace = "   ".StringOrEmptyOption(); // Some("   ")
+Option<string> empty = "".StringOrEmptyOption(); // None
+
+Option<string> prefix = "1234abcde".SubstringOption(0, 4); // Some("1234")
+Option<string> suffix = "1234abcde".SubstringOption(4); // Some("abcde")
+Option<string> outOfRange = "1234abcde".SubstringOption(20); // None
+
+// Bind stops the chain as soon as any step returns None.
+Option<int> number = "1234abcde"
+    .NullOrWhitespaceOption()
+    .Bind(text => text.SubstringOption(0, 4))
+    .Bind(text => text.Parse<int>()); // Some(1234)
+```
+
 ## Included analyzer
 
 The `JRK.Library.Monads` NuGet package automatically enables `JRK0001` in C# projects that reference it. The rule reports a build error when `System.Object` is used as a type argument to `Option<T>` or `Result<TOk, TError>`, including when the type argument is inferred. No separate analyzer package is required.
