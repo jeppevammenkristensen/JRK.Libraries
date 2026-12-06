@@ -8,6 +8,48 @@ namespace JRK.Library.Monads.Tests;
 public sealed class ResultExtensionsTests
 {
     /// <summary>
+    /// Verifies that both overloads select the correct handler and that the asynchronous handler is awaited.
+    /// </summary>
+    /// <param name="isSuccess">Whether the source contains a success or an error.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task SwitchAsyncRunsOnlyTheSelectedHandler(bool isSuccess)
+    {
+        Result<int, string> result = 42;
+        if (!isSuccess)
+            result = "failure";
+
+        var source = Task.FromResult(result);
+        var expected = isSuccess ? "ok: 42" : "error: failure";
+        var calls = new List<string>();
+        var handlerCompletion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        await source.SwitchAsync(
+            ok => calls.Add($"ok: {ok}"),
+            error => calls.Add($"error: {error}"));
+        Assert.Equal(expected, Assert.Single(calls));
+        calls.Clear();
+
+        var operation = source.SwitchAsync(
+            ok =>
+            {
+                calls.Add($"ok: {ok}");
+                return handlerCompletion.Task;
+            },
+            error =>
+            {
+                calls.Add($"error: {error}");
+                return handlerCompletion.Task;
+            });
+
+        Assert.False(operation.IsCompleted);
+        handlerCompletion.SetResult();
+        await operation;
+        Assert.Equal(expected, Assert.Single(calls));
+    }
+
+    /// <summary>
     /// Verifies that synchronous and asynchronous success callbacks can be chained without invoking error callbacks.
     /// </summary>
     [Fact]

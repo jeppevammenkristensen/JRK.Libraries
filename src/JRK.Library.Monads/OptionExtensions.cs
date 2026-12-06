@@ -98,5 +98,35 @@ public static class OptionExtensions
                 None or null => await none()
             };
         }
+
+        /// <summary>
+        /// Awaits the source option and invokes the synchronous handler for its case.
+        /// </summary>
+        /// <param name="some">The action that receives the contained value.</param>
+        /// <param name="none">The action to invoke when no value is present.</param>
+        /// <returns>A task that completes after the selected action runs.</returns>
+        public async Task SwitchAsync(Action<T> some, Action none)
+        {
+            (await source).Switch(some, none);
+        }
+
+        /// <summary>
+        /// Awaits the source option and then awaits the asynchronous handler for its case.
+        /// </summary>
+        /// <param name="some">The asynchronous action that receives the contained value.</param>
+        /// <param name="none">The asynchronous action to invoke when no value is present.</param>
+        /// <returns>A task that completes after the selected action finishes.</returns>
+        public async Task SwitchAsync(Func<T, Task> some, Func<Task> none)
+        {
+            switch (await source)
+            {
+                case null or None:
+                    await none();
+                    break;
+                case T value:
+                    await some(value);
+                    break;
+            }
+        }
     }
 }

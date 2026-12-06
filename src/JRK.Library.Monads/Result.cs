@@ -3,13 +3,28 @@
 
 namespace JRK.Library.Monads;
 
+/// <summary>
+/// Provides extension methods for wrapping success and error values in results.
+/// </summary>
 public static class Result
 {
+    /// <summary>
+    /// Wraps a value as a successful result.
+    /// </summary>
+    /// <typeparam name="TOk">The type of the success value.</typeparam>
+    /// <typeparam name="TError">The type the result uses to represent errors.</typeparam>
+    /// <param name="source">The value to store as the success.</param>
     public static Result<TOk, TError> ResultFrom<TOk, TError>(this TOk source)
     {
         return source;
     }
 
+    /// <summary>
+    /// Wraps an error as a failed result.
+    /// </summary>
+    /// <typeparam name="TOk">The type the result uses to represent success.</typeparam>
+    /// <typeparam name="TError">The type of the error value.</typeparam>
+    /// <param name="error">The value to store as the error.</param>
     public static Result<TOk, TError> ResultFromError<TOk, TError>(this TError error)
     {
         return error;
@@ -97,6 +112,24 @@ public union Result<TOK, TError>(TOK, TError)
             _ => throw new UnreachableException()
         };
     }
+    
+    /// <summary>
+    /// Runs the action for the success or error value without returning a value.
+    /// </summary>
+    /// <param name="ok">The action to run when the result contains a success value.</param>
+    /// <param name="error">The action to run when the result contains an error value.</param>
+    public void Switch(Action<TOK> ok, Action<TError> error)
+    {
+        switch (this)
+        {
+            case TError errorValue:
+                error(errorValue);
+                break;
+            case TOK value:
+                ok(value);
+                break;
+        }    
+    }
 
     /// <summary>
     /// Returns the success value unchanged or computes a fallback from the error.
@@ -128,6 +161,10 @@ public union Result<TOK, TError>(TOK, TError)
         };
     }
 
+    /// <summary>
+    /// Converts the result to an option, preserving a success value and discarding an error.
+    /// </summary>
+    /// <returns>An option containing the success value, or <see cref="Option.None"/> on error.</returns>
     public Option<TOK> ToOption()
     {
         return Match(x => x.ToSome(), _ =>  Option.None);

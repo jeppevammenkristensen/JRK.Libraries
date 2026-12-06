@@ -17,6 +17,11 @@ public static class Option
     /// </summary>
     public static None None => None.Instance;
     
+    /// <summary>
+    /// Wraps a value as the present case of an option.
+    /// </summary>
+    /// <typeparam name="T">The type of the value to wrap.</typeparam>
+    /// <param name="value">The value to wrap in the option.</param>
     public static Option<T> ToSome<T>(this T value) => Some(value);
 }
 
@@ -74,6 +79,25 @@ public union Option<T>(T, None)
             None or null => none()
         };
     }
+
+    /// <summary>
+    /// Runs the action for a present or absent value without returning a value.
+    /// </summary>
+    /// <param name="some">The action that receives the value when it is present.</param>
+    /// <param name="none">The action to run when the option is empty or contains <see langword="null"/>.</param>
+    public void Switch(Action<T> some, Action none)
+    {
+        switch (this)
+        {
+            case null or None:
+                none();
+                break;
+            case T value:
+                some(value);
+                break;
+        }    
+    }
+    
     
     
 }

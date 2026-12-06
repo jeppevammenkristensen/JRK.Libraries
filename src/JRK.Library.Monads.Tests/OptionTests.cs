@@ -8,6 +8,48 @@ namespace JRK.Library.Monads.Tests;
 public sealed class OptionTests
 {
     /// <summary>
+    /// Verifies that both overloads select the correct handler and that the asynchronous handler is awaited.
+    /// </summary>
+    /// <param name="hasValue">Whether the source contains a value or is empty.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task SwitchAsyncRunsOnlyTheSelectedHandler(bool hasValue)
+    {
+        Option<int> option = Option.None;
+        if (hasValue)
+            option = Option.Some(42);
+
+        var source = Task.FromResult(option);
+        var expected = hasValue ? "some: 42" : "none";
+        var calls = new List<string>();
+        var handlerCompletion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        await source.SwitchAsync(
+            some => calls.Add($"some: {some}"),
+            () => calls.Add("none"));
+        Assert.Equal(expected, Assert.Single(calls));
+        calls.Clear();
+
+        var operation = source.SwitchAsync(
+            some =>
+            {
+                calls.Add($"some: {some}");
+                return handlerCompletion.Task;
+            },
+            () =>
+            {
+                calls.Add("none");
+                return handlerCompletion.Task;
+            });
+
+        Assert.False(operation.IsCompleted);
+        handlerCompletion.SetResult();
+        await operation;
+        Assert.Equal(expected, Assert.Single(calls));
+    }
+
+    /// <summary>
     /// Verifies that synchronous operations transform a value and select only the present-value handler.
     /// </summary>
     [Fact]

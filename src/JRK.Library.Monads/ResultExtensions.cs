@@ -125,6 +125,36 @@ public static class ResultExtensions
         }
 
         /// <summary>
+        /// Awaits the source result and invokes the synchronous handler for its outcome.
+        /// </summary>
+        /// <param name="ok">The action that receives the success value.</param>
+        /// <param name="error">The action that receives the error value.</param>
+        /// <returns>A task that completes after the selected action runs.</returns>
+        public async Task SwitchAsync(Action<TOk> ok, Action<TError> error)
+        {
+            (await source).Switch(ok, error);
+        }
+
+        /// <summary>
+        /// Awaits the source result and then awaits the asynchronous handler for its outcome.
+        /// </summary>
+        /// <param name="ok">The asynchronous action that receives the success value.</param>
+        /// <param name="error">The asynchronous action that receives the error value.</param>
+        /// <returns>A task that completes after the selected action finishes.</returns>
+        public async Task SwitchAsync(Func<TOk, Task> ok, Func<TError, Task> error)
+        {
+            switch (await source)
+            {
+                case TError errorValue:
+                    await error(errorValue);
+                    break;
+                case TOk value:
+                    await ok(value);
+                    break;
+            }
+        }
+
+        /// <summary>
         /// Awaits the source result and returns its success value or computes a fallback from its error.
         /// </summary>
         /// <param name="elseMapper">The synchronous function invoked only when the result contains an error.</param>
