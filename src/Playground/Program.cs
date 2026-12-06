@@ -1,6 +1,10 @@
 ﻿using JRK.Library.Monads;
 using Playground;
 
+await Test.Calculate()
+    .BindAsync(async i => (Result<int,string>)(i < 50 ? "Error" : i))
+    .SwitchAsync(async i => Console.WriteLine(i), async s =>  Console.WriteLine(s));
+
 
 var r2 = "1234abcde"
     .NullOrWhitespaceOption()
@@ -24,4 +28,6 @@ public static class Test
         await Task.Delay(100);
         return 45;
     }
+    
+    
 }
